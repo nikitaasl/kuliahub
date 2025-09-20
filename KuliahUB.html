@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>KuliahUB - Agenda Kuliah & Tugas</title>
+<style>
+  body {font-family: Arial, sans-serif;margin: 0;background: #f9fbff;}
+  header {background: #004aad;color: white;padding: 15px;display: flex;justify-content: space-between;align-items: center;}
+  header h1 {margin: 0;}
+  nav a {color: white;margin: 0 10px;text-decoration: none;font-weight: bold;}
+  .container {padding: 20px;}
+  .card {background: white;padding: 15px;margin-bottom: 15px;border-radius: 10px;box-shadow: 0 2px 5px rgba(0,0,0,0.2);}
+  .alert {color: red;font-weight: bold;}
+  #loginPage {display: flex;align-items: center;justify-content: center;height: 100vh;}
+  .login-box {
+    width: 320px;padding: 25px;background: white;border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);text-align: center;
+  }
+  .login-box input {width: 90%;margin:10px auto;display:block;}
+  input, button, select {
+    padding: 10px;border-radius: 5px;border: 1px solid #aaa;box-sizing: border-box;
+  }
+  button {background: #004aad;color: white;cursor: pointer;border: none;font-size: 16px;font-weight: bold;}
+  .btn-small {padding: 6px 12px;border-radius: 5px;font-size: 14px;}
+  table {width:100%;border-collapse: collapse;background:white;margin-top:10px;}
+  th, td {border:1px solid #ccc;padding:8px;text-align:left;}
+  thead {background:#004aad;color:white;}
+</style>
+</head>
+<body>
+
+<!-- Login Page -->
+<div id="loginPage">
+  <div class="login-box">
+    <h2>Login KuliahUB</h2>
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <button style="width:90%;" onclick="login()">Masuk</button>
+    <p id="loginMsg" style="color:red;"></p>
+  </div>
+</div>
+
+<!-- Main Page -->
+<div id="mainPage" style="display:none;">
+  <header>
+    <h1>KuliahUB</h1>
+    <nav>
+      <a href="#" onclick="showPage('jadwal')">Jadwal Kuliah</a>
+      <a href="#" onclick="showPage('tugas')">Tugas</a>
+      <a href="#" onclick="showPage('dashboard')">Dashboard</a>
+      <a href="#" onclick="logout()">Logout</a>
+    </nav>
+  </header>
+
+  <!-- DASHBOARD -->
+  <div class="container" id="dashboardPage" style="display:none;">
+    <h2>Dashboard</h2>
+    <div class="card">
+      <h3>Jadwal Hari Ini</h3>
+      <ul id="jadwalHariIni"></ul>
+    </div>
+    <div class="card">
+      <h3>Tugas Belum Selesai</h3>
+      <ul id="tugasBelum"></ul>
+    </div>
+    <div class="card">
+      <h3>Total SKS</h3>
+      <p id="totalSks"></p>
+    </div>
+  </div>
+
+  <!-- JADWAL KULIAH -->
+  <div class="container" id="jadwalPage">
+    <h2>Input Jadwal Kuliah</h2>
+    <div class="card">
+      <input type="text" id="mk" placeholder="Nama Mata Kuliah">
+      <select id="hari">
+        <option value="">--Pilih Hari--</option>
+        <option>Senin</option><option>Selasa</option><option>Rabu</option>
+        <option>Kamis</option><option>Jumat</option><option>Sabtu</option>
+      </select>
+      <input type="time" id="jam">
+      <input type="text" id="ruang" placeholder="Ruangan">
+      <input type="text" id="dosen" placeholder="Dosen Pengampu">
+      <input type="number" id="sks" placeholder="SKS" min="1" max="6">
+      <button onclick="tambahJadwal()">Tambah Jadwal</button>
+      <p id="msgJadwal" style="color:red;"></p>
+    </div>
+
+    <!-- Tabel Referensi -->
+    <h2>Panduan / Referensi Jadwal Kuliah</h2>
+    <p>Berikut jadwal kuliah yang bisa anda pilih :</p>
+    <table>
+      <thead>
+        <tr><th>Mata Kuliah</th><th>Hari</th><th>Jam</th><th>Ruangan</th><th>Dosen Pengampu</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Pemrograman Lanjut</td><td>Senin</td><td>08:00 - 09:40</td><td>Lab Komputer 1</td><td>Dr. Budi Santoso</td></tr>
+        <tr><td>Struktur Data</td><td>Senin</td><td>10:00 - 11:40</td><td>Ruang 201</td><td>Ir. Sinta Dewi</td></tr>
+        <tr><td>Matematika Diskrit</td><td>Selasa</td><td>09:00 - 10:40</td><td>Ruang 105</td><td>Dr. Andi Wijaya</td></tr>
+        <tr><td>Jaringan Komputer</td><td>Selasa</td><td>13:00 - 14:40</td><td>Ruang 203</td><td>Ir. Wati Rahma</td></tr>
+        <tr><td>Basis Data</td><td>Rabu</td><td>08:00 - 09:40</td><td>Lab Database</td><td>Dr. Hasan Malik</td></tr>
+        <tr><td>Sistem Operasi</td><td>Rabu</td><td>10:00 - 11:40</td><td>Ruang 207</td><td>Ir. Rina Kartika</td></tr>
+        <tr><td>Pemrograman Web</td><td>Kamis</td><td>09:00 - 10:40</td><td>Lab Komputer 3</td><td>Dr. Agus Pratama</td></tr>
+        <tr><td>Pemrograman Lanjut</td><td>Kamis</td><td>13:00 - 14:40</td><td>Lab Komputer 2</td><td>Dr. Budi Santoso</td></tr>
+        <tr><td>Jaringan Komputer</td><td>Jumat</td><td>07:00 - 08:40</td><td>Lab Jaringan</td><td>Ir. Wati Rahma</td></tr>
+        <tr><td>Kecerdasan Buatan</td><td>Jumat</td><td>09:00 - 10:40</td><td>Ruang 210</td><td>Dr. Dedi Firmansyah</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Daftar Jadwal Kuliah</h2>
+    <table>
+      <thead>
+        <tr><th>Mata Kuliah</th><th>Hari</th><th>Jam</th><th>Ruangan</th><th>Dosen</th><th>SKS</th></tr>
+      </thead>
+      <tbody id="jadwalTable"></tbody>
+    </table>
+  </div>
+
+  <!-- TUGAS -->
+  <div class="container" id="tugasPage" style="display:none;">
+    <h2>Input Tugas Kuliah</h2>
+    <div class="card">
+      <input type="text" id="tugasNama" placeholder="Nama Tugas">
+      <input type="text" id="tugasMatkul" placeholder="Mata Kuliah">
+      <input type="datetime-local" id="tugasDeadline">
+      <button onclick="tambahTugas()">Tambah Tugas</button>
+      <p id="msgTugas" style="color:red;"></p>
+    </div>
+
+    <h2>Daftar Tugas</h2>
+    <ul id="daftarTugas"></ul>
+  </div>
+</div>
+
+<!-- Popup Upload Tugas -->
+<div id="uploadBox" class="container" style="display:none;">
+  <div class="login-box" style="width:400px;">
+    <h3>Upload Tugas</h3>
+    <p id="uploadTaskName"></p>
+    <input type="file" id="fileUpload" accept=".pdf,.doc,.docx,.jpg,.jpeg">
+    <button onclick="submitTugas()">Kumpulkan</button>
+    <button style="background:gray;" onclick="cancelUpload()">Batal</button>
+    <p id="uploadMsg" style="color:green;"></p>
+  </div>
+</div>
+
+<script>
+let jadwalKuliah = [];
+let tugasKuliah = [];
+let currentUploadIndex = null;
+
+function login(){
+  let user = document.getElementById("username").value;
+  let pass = document.getElementById("password").value;
+  if(user=="778899" && pass=="Ub123"){
+    document.getElementById("loginPage").style.display="none";
+    document.getElementById("mainPage").style.display="block";
+    showPage('jadwal');
+    loadDashboard();
+  } else {
+    document.getElementById("loginMsg").innerText="Username atau Password salah!";
+  }
+}
+function logout(){
+  document.getElementById("mainPage").style.display="none";
+  document.getElementById("loginPage").style.display="flex";
+}
+function showPage(page){
+  document.getElementById("dashboardPage").style.display="none";
+  document.getElementById("jadwalPage").style.display="none";
+  document.getElementById("tugasPage").style.display="none";
+  if(page=="dashboard") document.getElementById("dashboardPage").style.display="block";
+  if(page=="jadwal") document.getElementById("jadwalPage").style.display="block";
+  if(page=="tugas") document.getElementById("tugasPage").style.display="block";
+}
+
+function tambahJadwal(){
+  let mk=document.getElementById("mk").value.trim();
+  let hari=document.getElementById("hari").value;
+  let jam=document.getElementById("jam").value;
+  let ruang=document.getElementById("ruang").value.trim();
+  let dosen=document.getElementById("dosen").value.trim();
+  let sks=parseInt(document.getElementById("sks").value);
+  if(!mk || !hari || !jam || !ruang || !dosen || !sks){
+    document.getElementById("msgJadwal").innerText="Semua field harus diisi!";
+    return;
+  }
+  jadwalKuliah.push([mk,hari,jam,ruang,dosen,sks]);
+  document.getElementById("msgJadwal").innerText="";
+  document.getElementById("mk").value="";
+  document.getElementById("hari").value="";
+  document.getElementById("jam").value="";
+  document.getElementById("ruang").value="";
+  document.getElementById("dosen").value="";
+  document.getElementById("sks").value="";
+  loadDashboard();
+}
+
+function tambahTugas(){
+  let nama=document.getElementById("tugasNama").value.trim();
+  let matkul=document.getElementById("tugasMatkul").value.trim();
+  let deadline=document.getElementById("tugasDeadline").value;
+  if(!nama || !matkul || !deadline){
+    document.getElementById("msgTugas").innerText="Semua field tugas harus diisi!";
+    return;
+  }
+  tugasKuliah.push({nama:nama, matkul:matkul, deadline:deadline, status:false});
+  document.getElementById("msgTugas").innerText="";
+  document.getElementById("tugasNama").value="";
+  document.getElementById("tugasMatkul").value="";
+  document.getElementById("tugasDeadline").value="";
+  loadDashboard();
+}
+
+function hitungTotalSKS(){
+  return jadwalKuliah.reduce((a,b)=>a+b[5],0);
+}
+function isNearDeadline(dl){
+  let today=new Date();
+  let dline=new Date(dl);
+  return (dline - today)/(1000*60*60*24)<=2;
+}
+
+function loadDashboard(){
+  let today=new Date().toLocaleDateString('id-ID',{weekday:'long'});
+  let ul=document.getElementById("jadwalHariIni");ul.innerHTML="";
+  for(let j of jadwalKuliah){
+    if(j[1]==today){
+      ul.innerHTML+=`<li>${j[0]} - ${j[2]} - ${j[3]}</li>`;
+    }
+  }
+  let tugasUl=document.getElementById("tugasBelum");tugasUl.innerHTML="";
+  for(let i=0;i<tugasKuliah.length;i++){
+    if(!tugasKuliah[i].status){
+      let d=new Date(tugasKuliah[i].deadline);
+      let deadlineStr=d.toLocaleDateString('id-ID',{weekday:'long',day:'2-digit',month:'long',year:'numeric'})+" "+
+                      d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+      let alertTxt=isNearDeadline(tugasKuliah[i].deadline)?" <span class='alert'>(Deadline Mendekat!)</span>":"";
+      tugasUl.innerHTML+=`<li>${tugasKuliah[i].nama} - ${tugasKuliah[i].matkul}<br>Deadline: ${deadlineStr}${alertTxt}
+      <button class="btn-small" onclick="openUpload(${i})">Kumpulkan</button></li><br>`;
+    }
+  }
+  document.getElementById("totalSks").innerText=hitungTotalSKS()+" SKS";
+
+  let tbody=document.getElementById("jadwalTable");tbody.innerHTML="";
+  for(let j of jadwalKuliah){
+    tbody.innerHTML+=`<tr><td>${j[0]}</td><td>${j[1]}</td><td>${j[2]}</td><td>${j[3]}</td><td>${j[4]}</td><td>${j[5]}</td></tr>`;
+  }
+
+  let tugasList=document.getElementById("daftarTugas");tugasList.innerHTML="";
+  for(let t of tugasKuliah){
+    let d=new Date(t.deadline);
+    let deadlineStr=d.toLocaleDateString('id-ID',{weekday:'long',day:'2-digit',month:'long',year:'numeric'})+" "+
+                    d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+    let statusTxt=t.status?"<span style='color:green'>[Sudah dikumpulkan]</span>":"<span style='color:red'>[Belum]</span>";
+    tugasList.innerHTML+=`<li>${t.nama} - ${t.matkul}<br>Deadline: ${deadlineStr} ${statusTxt}</li><br>`;
+  }
+}
+
+function openUpload(i){
+  currentUploadIndex=i;
+  document.getElementById("uploadTaskName").innerText=tugasKuliah[i].nama;
+  document.getElementById("uploadBox").style.display="block";
+  document.getElementById("mainPage").style.display="none";
+}
+function cancelUpload(){
+  document.getElementById("uploadBox").style.display="none";
+  document.getElementById("mainPage").style.display="block";
+}
+function submitTugas(){
+  let file=document.getElementById("fileUpload").files[0];
+  if(file){
+    tugasKuliah[currentUploadIndex].status=true;
+    document.getElementById("uploadMsg").innerText="Tugas selesai dikumpulkan!";
+    setTimeout(()=>{
+      document.getElementById("uploadBox").style.display="none";
+      document.getElementById("mainPage").style.display="block";
+      loadDashboard();
+    },1500);
+  } else {
+    document.getElementById("uploadMsg").innerText="Harap pilih file sebelum submit!";
+  }
+}
+</script>
+</body>
+</html>
